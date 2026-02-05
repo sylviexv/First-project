@@ -1,0 +1,38 @@
+#include<iostream>
+#include<string>
+#include<cstdlib>
+#include<time.h>
+using namespace std;
+int main()
+{
+	int hp=100;
+	int ene_hp=100;
+	int attack;
+	int defend;
+	int heal;
+	
+	std::string move;
+	std::cout<<" this is a dual you have 4 options {attack/defend/heal/run}its a turn based game ENJOY :)";
+	std::cout<<" you are at full health:"<<hp<<std::endl;
+	
+	while(hp>0&&ene_hp>0)
+	{
+		srand(time(0));
+	int dmg=rand()%7+3;
+	
+	std::cout<<" select the move: ";
+	std::cin>>move;
+	
+	if(move=="attack"){
+		hp-=dmg;
+		ene_hp-=5;
+		std::cout<<"both of you faced injuries"<<"your health:"<<hp<<" enemy health:"<<ene_hp<<std::endl;}
+		
+    else if(move=="defend"){
+  	std::cout<<" sucesful defence"<<"your health:"<<hp<<" enemy health:"<<ene_hp<<std::endl;}
+  	
+	else if (move=="heal"){
+  	hp+=dmg;
+  	std::cout<<"youre healing and the attck  wont affect you"<<"your health:"<<hp<<" enemy health:"<<ene_hp<<std::endl;}
+	}
+}
